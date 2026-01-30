@@ -1,0 +1,277 @@
+{
+  "info": {
+    "_postman_id": "e875a2f4-7017-4059-9905-ba3e996b0f6b",
+    "name": "K - Speaches - Audio",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25851782"
+  },
+  "item": [
+    {
+      "name": "v1/models",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer test",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{baseURL}}v1/models",
+          "host": [
+            "{{baseURL}}v1"
+          ],
+          "path": [
+            "models"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://localhost:8000/v1/audio/translations\" \\\r\n  -H \"Authorization: Bearer token-abc123\" \\\r\n  -F \"file=@interview_fr.wav\" \\\r\n  -F \"model=/mnt/models/whisper-small\" \\\r\n  -F \"response_format=text\"\r\n"
+      },
+      "response": []
+    },
+    {
+      "name": "v1/audio/transcriptions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer token-abc123",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "type": "file",
+              "key": "file",
+              "src": "/C:/Users/mlcra/Downloads/audio_example.mp3"
+            },
+            {
+              "type": "text",
+              "key": "model",
+              "value": "Systran/faster-whisper-small"
+            },
+            {
+              "type": "text",
+              "key": "response_format",
+              "value": "verbose_json"
+            },
+            {
+              "key": "language",
+              "value": "fr",
+              "type": "text",
+              "uuid": "074f92d6-f0eb-4a15-934f-1e46772ce8fc",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseURL}}v1/audio/transcriptions",
+          "host": [
+            "{{baseURL}}v1"
+          ],
+          "path": [
+            "audio",
+            "transcriptions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "v1/audio/translations",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer test",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "type": "file",
+              "key": "file",
+              "src": "/C:/Users/test/Downloads/audio_example.mp3"
+            },
+            {
+              "type": "text",
+              "key": "model",
+              "value": "Systran/faster-whisper-small"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseURL}}v1/audio/translations",
+          "host": [
+            "{{baseURL}}v1"
+          ],
+          "path": [
+            "audio",
+            "translations"
+          ]
+        },
+        "description": "Generated from cURL: curl --location \"http://localhost:8000/v1/audio/transcriptions\" \\\r\n  --header \"Authorization: Bearer test\" \\\r\n  --form \"file=@/C:/Users/test/Downloads/audio_example.mp3\" \\\r\n  --form \"model=whisper-small\" \\\r\n  --form \"response_format=json\" \\\r\n  --form \"language=fr\" \\\r\n  --form \"temperature=0\"\r\n"
+      },
+      "response": []
+    },
+    {
+      "name": "v1/audio/speech en-us",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer your-secret-api-key-here",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"input\": \"Hello, this is a test of text to speech!\",\n    \"model\": \"speaches-ai/Kokoro-82M-v1.0-ONNX\",\n    \"voice\": \"af_heart\",\n    \"language\": \"en-us\",\n    \"response_format\": \"mp3\",\n    \"speed\": 1.0\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}v1/audio/speech",
+          "host": [
+            "{{baseURL}}v1"
+          ],
+          "path": [
+            "audio",
+            "speech"
+          ]
+        },
+        "description": "Generated from cURL: curl http://localhost:8000/v1/audio/speech \\\n  -H \"Authorization: Bearer your-secret-api-key-here\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"input\": \"Hello, this is a test of text to speech!\",\n    \"model\": \"speaches-ai/Kokoro-82M-v1.0-ONNX\",\n    \"voice\": \"af_heart\",\n    \"response_format\": \"mp3\",\n    \"speed\": 1.0\n  }'"
+      },
+      "response": []
+    },
+    {
+      "name": "v1/audio/speech fr-fr",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer your-secret-api-key-here",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"input\": \"Bonjour, ceci est un test de texte vers voix!\",\n    \"model\": \"speaches-ai/Kokoro-82M-v1.0-ONNX\",\n    \"voice\": \"ff_siwis\",\n    \"language\": \"fr-fr\",\n    \"response_format\": \"mp3\",\n    \"speed\": 1.0\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}v1/audio/speech",
+          "host": [
+            "{{baseURL}}v1"
+          ],
+          "path": [
+            "audio",
+            "speech"
+          ]
+        },
+        "description": "Generated from cURL: curl http://localhost:8000/v1/audio/speech \\\n  -H \"Authorization: Bearer your-secret-api-key-here\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"input\": \"Hello, this is a test of text to speech!\",\n    \"model\": \"speaches-ai/Kokoro-82M-v1.0-ONNX\",\n    \"voice\": \"af_heart\",\n    \"response_format\": \"mp3\",\n    \"speed\": 1.0\n  }'"
+      },
+      "response": []
+    },
+    {
+      "name": "v1/audio/speech/timestamps",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer your-secret-api-key-here",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "type": "file",
+              "key": "file",
+              "src": "/C:/Users/mlcra/Downloads/audio_example.mp3"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseURL}}v1/audio/speech/timestamps",
+          "host": [
+            "{{baseURL}}v1"
+          ],
+          "path": [
+            "audio",
+            "speech",
+            "timestamps"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST http://localhost:8000/v1/audio/speech/timestamps \\\r\n  -H \"Authorization: Bearer your-secret-api-key-here\" \\\r\n  -F \"file=@audio.mp3\""
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "test",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURL",
+      "value": ""
+    }
+  ]
+}
